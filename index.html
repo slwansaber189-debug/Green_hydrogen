@@ -65,7 +65,37 @@ input[type=range]{width:100%;accent-color:var(--mint);direction:ltr}
 .tip{position:absolute;pointer-events:none;background:#04101c;border:1px solid var(--mint);border-radius:8px;padding:5px 9px;font-size:12px;display:none;white-space:nowrap}
 .chk{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;margin-top:8px}
 @media(max-width:1100px){#map{aspect-ratio:.95;max-height:680px}.grid{grid-template-columns:1fr}.regions{grid-template-columns:repeat(2,1fr)}.prio{grid-template-columns:repeat(2,1fr)}.cost{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
+</style>
+<style>
+.cover{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px;box-sizing:border-box}
+.cover-card{width:100%;max-width:760px;background:linear-gradient(180deg,#10263c,#0f2338);border:1px solid var(--line);border-radius:22px;padding:34px 30px 30px;text-align:center;box-shadow:0 30px 80px -40px var(--mint)}
+.cover-kicker{font-size:12.5px;color:var(--mint);border:1px solid var(--line);border-radius:99px;display:inline-block;padding:4px 14px;margin-bottom:20px}
+.cover-title{margin:0;font-size:clamp(26px,6vw,40px);line-height:1.35;font-weight:700;color:var(--tx)}
+.cover-title-sub{display:block;margin-top:6px;font-size:clamp(19px,4.4vw,27px);color:var(--mint);font-weight:700}
+.cover-title-en{margin-top:14px;font-size:clamp(12.5px,2.6vw,15px);color:var(--mut);direction:ltr;line-height:1.5}
+.cover-rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:24px 0 20px}
+.cover-label{font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.cover-team{display:flex;flex-wrap:wrap;gap:8px 9px;justify-content:center}
+.cover-name{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:14px;color:var(--tx)}
+.cover-name-first{border-color:var(--mint);color:var(--mint)}
+.cover-meta{margin-top:22px;font-size:13.5px;color:var(--mut);line-height:1.9}
+.cover-open{margin-top:26px;width:100%;max-width:380px;padding:15px 22px;font-family:inherit;font-size:17px;font-weight:700;color:#04211c;background:linear-gradient(180deg,#3ef0cf,#14b8a6);border:0;border-radius:14px;cursor:pointer;box-shadow:0 16px 40px -18px var(--mint);transition:transform .15s ease,box-shadow .15s ease}
+.cover-open:hover{transform:translateY(-2px);box-shadow:0 20px 46px -18px var(--mint)}
+.cover-hint{margin-top:14px;font-size:12.5px;color:var(--mut)}
+</style>
+</head><body>
+<div class="cover" id="cover"><div class="cover-card">
+<div class="cover-kicker">مشروع تخرج · قسم الجغرافيا ونظم المعلومات الجغرافية</div>
+<h1 class="cover-title">أداة دعم القرار<span class="cover-title-sub">اختيار موقع مصنع الهيدروجين الأخضر في سيناء</span></h1>
+<div class="cover-title-en">Decision Support Tool — Siting a Green Hydrogen Plant in Sinai</div>
+<div class="cover-rule"></div>
+<div class="cover-label">فريق المشروع</div>
+<div class="cover-team"><span class="cover-name cover-name-first">سلوان صابر</span><span class="cover-name">بسنت أيمن محمود</span><span class="cover-name">رؤى سامي أبو شوشة</span><span class="cover-name">صفا عادل سعيد</span><span class="cover-name">ياسمين ياسر حسب الله</span><span class="cover-name">آلاء محمد حسن</span><span class="cover-name">أمنية يوسف سليم</span><span class="cover-name">روان سيد علي</span></div>
+<div class="cover-meta"><div>تحت إشراف أ.م.د. أميرة محمد محمود البنا</div><div>قسم الجغرافيا ونظم المعلومات الجغرافية · كلية الآداب والعلوم الإنسانية · الفرقة الرابعة</div></div>
+<button type="button" class="cover-open" id="openTool">افتح الأداة التفاعلية</button>
+<div class="cover-hint">خريطة تفاعلية وأرقام عشرة مواقع ومؤشر تكلفة · تعمل بدون إنترنت</div>
+</div></div>
+<div class="wrap" id="app" style="display:none">
 <header><div><h1>أداة دعم القرار: <span>أين نقيم مصنع الهيدروجين الأخضر في سيناء؟</span></h1>
 <div class="sub">مبنية على بيانات المشروع: 10 مواقع نهائية، 20 مضلعاً للطاقة الشمسية، 17 محطة تحلية. اختر منطقة، أو غيّر الأولويات، وتظهر التوصية.</div></div>
 <div class="badge">يعمل بدون إنترنت</div></header>
@@ -94,10 +124,10 @@ input[type=range]{width:100%;accent-color:var(--mint);direction:ltr}
 
 <div class="panel" style="margin-top:18px"><h2>الأولويات <small>حرّك الأوزان وستتغير التوصية مباشرة</small> <button class="btn" id="reset">إعادة الضبط</button></h2><div class="prio" id="prio"></div></div>
 <div class="panel" style="margin-top:18px"><h2>المواقع العشرة <small>اضغط على صف لتحديده</small></h2><div style="overflow:auto"><table id="tbl"></table></div></div>
-<div class="team"><div class="k">فريق المشروع</div><div class="nm"><span>سلوان صابر</span><span>بسنت أيمن محمود</span><span>رؤى سامي أبو شوشة</span><span>صفا عادل سعيد</span><span>ياسمين ياسر حسب الله</span><span>آلاء محمد حسن</span><span>أمنية يوسف سليم</span><span>روان سيد علي</span></div><div class="sv">تحت إشراف أ.د. أميرة محمد محمود البنا · قسم الجغرافيا ونظم المعلومات الجغرافية · كلية الآداب والعلوم الإنسانية · الفرقة الرابعة</div></div>
+<div class="team"><div class="k">فريق المشروع</div><div class="nm"><span>سلوان صابر</span><span>بسنت أيمن محمود</span><span>رؤى سامي أبو شوشة</span><span>صفا عادل سعيد</span><span>ياسمين ياسر حسب الله</span><span>آلاء محمد حسن</span><span>أمنية يوسف سليم</span><span>روان سيد علي</span></div><div class="sv">تحت إشراف أ.م.د. أميرة محمد محمود البنا · قسم الجغرافيا ونظم المعلومات الجغرافية · كلية الآداب والعلوم الإنسانية · الفرقة الرابعة</div></div>
 <div class="foot" id="foot"></div>
 </div>
-<script>
+<script>window.__atlasStart=function(){
 const SITES=[{"id": "N1", "lon": 33.4264, "lat": 30.3462, "area": 43.41, "road": 8.69, "g": "N"}, {"id": "N2", "lon": 33.396, "lat": 30.2704, "area": 41.11, "road": 0.0, "g": "N"}, {"id": "A1", "lon": 34.4206, "lat": 29.4134, "area": 72.94, "road": 3.89, "g": "A"}, {"id": "A2", "lon": 34.4093, "lat": 29.3359, "area": 74.06, "road": 0.0, "g": "A"}, {"id": "A3", "lon": 34.2624, "lat": 29.0895, "area": 27.61, "road": 16.1, "g": "A"}, {"id": "A4", "lon": 34.5791, "lat": 28.8974, "area": 30.26, "road": 0.0, "g": "A"}, {"id": "A5", "lon": 34.3386, "lat": 28.7092, "area": 31.63, "road": 5.78, "g": "A"}, {"id": "A6", "lon": 34.2521, "lat": 28.6604, "area": 25.04, "road": 9.26, "g": "A"}, {"id": "S1", "lon": 33.3272, "lat": 28.5688, "area": 73.45, "road": 1.62, "g": "S"}, {"id": "S2", "lon": 33.4055, "lat": 28.4469, "area": 61.89, "road": 6.47, "g": "S"}];
 const GROUPS={"N": {"slope": 6.7, "med": 5.0, "elev": 528}, "A": {"slope": 12.0, "med": 9.9, "elev": 861}, "S": {"slope": 8.7, "med": 5.8, "elev": 231}};
 const PLANTS=[{"name": "محطة تحلية رقم 1 · شمال سيناء", "lat": 31.0527332, "lon": 32.6235363, "cap": 150000}, {"name": "محطة تحلية رقم 2 · شمال سيناء", "lat": 31.0011746, "lon": 32.5354565, "cap": 40000}, {"name": "محطة تحلية رقم 3 · شمال سيناء", "lat": 30.9332945, "lon": 32.713579, "cap": 250}, {"name": "محطة تحلية رقم 4 · شمال سيناء", "lat": 31.0211078, "lon": 33.0154643, "cap": 200}, {"name": "محطة تحلية رقم 5 · شمال سيناء", "lat": 31.1117761, "lon": 33.6334777, "cap": 100000}, {"name": "محطة تحلية رقم 6 · شمال سيناء", "lat": 31.1210961, "lon": 33.7044813, "cap": 5000}, {"name": "محطة تحلية رقم 7 · شمال سيناء", "lat": 31.2494727, "lon": 34.1043369, "cap": 10000}, {"name": "محطة تحلية رقم 8 · شمال سيناء", "lat": 30.8427343, "lon": 34.1226913, "cap": 600}, {"name": "محطة تحلية رقم 9 · شمال سيناء", "lat": 30.4545826, "lon": 33.1499231, "cap": 600}, {"name": "رأس سدر (إحداثياتها تحتاج مراجعة) · جنوب سيناء", "lat": 29.5874817, "lon": 34.487752, "cap": 30000, "flag": 1}, {"name": "محطة تحلية رقم 11 · جنوب سيناء", "lat": 29.0100433, "lon": 33.1650722, "cap": 20000}, {"name": "محطة تحلية رقم 12 · جنوب سيناء", "lat": 28.2536465, "lon": 33.5952136, "cap": 30000}, {"name": "محطة تحلية رقم 13 · جنوب سيناء", "lat": 27.8789324, "lon": 34.3065248, "cap": 30000}, {"name": "دهب · جنوب سيناء", "lat": 28.4821672, "lon": 34.487752, "cap": 15000}, {"name": "محطة تحلية رقم 15 · جنوب سيناء", "lat": 28.9794255, "lon": 34.6791467, "cap": 15000}, {"name": "طابا · جنوب سيناء", "lat": 29.485766, "lon": 34.872177, "cap": 5000}, {"name": "محطة تحلية رقم 17 · شمال سيناء", "lat": 31.1489884, "lon": 33.81692, "cap": 10000}];
@@ -257,4 +287,16 @@ $("ras").onchange=render;
 $("foot").innerHTML="المصادر: تقرير المشروع (مواقع محطات التحلية وسعاتها، تحليل AHP، المواقع العشرة)، وثيقة الخصائص الجغرافية والطبوغرافية للمواقع العشرة، وطبقة Solar Sites (20 مضلعاً: AreaKm2, NEAR_DIST, Region, SlopeMEAN, ElevMEAN). الارتفاع والانحدار متوسطات للمجموعة الجغرافية لأن الوثيقة لا تعطيها لكل موقع. البعد عن التحلية محسوب في الأداة كمسافة خط مستقيم بين مركز الموقع وأقرب محطة. درجة الملاءمة والمؤشر النسبي أدوات مقارنة بين المواقع العشرة ولا تغني عن دراسة جدوى وقيود بيئية وساحلية ومخاطر سيول.";
 {const h=new URLSearchParams(location.hash.slice(1));if(h.get('r'))sel.region=h.get('r');if(h.get('s'))sel.site=h.get('s');if(h.get('ras'))$('ras').checked=true}
 render();zoom();window.addEventListener("resize",zoom);
-</script></body></html>
+};</script>
+<script>
+(function(){
+  var cover=document.getElementById('cover'),app=document.getElementById('app'),btn=document.getElementById('openTool');
+  function open(){
+    if(!window.__atlasStarted){window.__atlasStarted=true;cover.style.display='none';app.style.display='';window.__atlasStart();}
+    window.scrollTo(0,0);
+  }
+  btn.addEventListener('click',open);
+  if(location.hash==='#open')open();
+})();
+</script>
+</body></html>
